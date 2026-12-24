@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Printing Wiki</title>
+<meta name="claude:search" content="A searchable 3D printing wiki, including tips collected from videos and articles, for beginners and makerspace members using Bambu Lab printers and Bambu Studio. It covers a first-print checklist, troubleshooting, slicer settings, calibration, design rules, materials, manufacturing processes, SLS/SLA/FDM, laser cutting, class exercises, useful prints and project ideas. Maker's Asylum yellow header with the logo and a drawn printer nozzle laying layers, card sections and a filter box. Also a 3D printer cheat sheet, FDM handbook or maker reference.">
+<style>@font-face{font-family:"Space Grotesk";src:url("/assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype");font-weight:300 700;font-display:swap}@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161415);--ink:light-dark(#231F20,#f3f1ee);--mut:light-dark(#414042,#bdb9b5);--y:#FCBF15;--dk:#231F20;--alt:light-dark(#F8F8F8,#1f1c1d);--card:light-dark(#F8F8F8,#252223);--line:light-dark(#CCCCCC,#3a3637)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:8px}
+h3{font-size:19px;line-height:1.25}
+a{color:inherit}
+section a{text-decoration:none;border-bottom:2px solid var(--y)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:68ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.card ul{margin:8px 0 0;padding-left:20px}
+.tag{display:inline-block;font:700 13px "Space Grotesk",sans-serif;padding:2px 9px;background:#231F20;color:#FCBF15;margin-bottom:8px}
+.num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;background:var(--y);color:#231F20;padding:2px 10px;border-radius:99px;width:fit-content}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<style>
+.hero{background:var(--y);color:#231F20}
+.logo{display:block;width:clamp(150px,22vw,220px);height:auto;margin-bottom:clamp(18px,3vw,32px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:18px;max-width:46ch;margin:14px 0 22px}
+.hero svg{width:100%;height:auto;display:block}
+.srch{display:flex;gap:8px;flex-wrap:wrap}
+.srch input{flex:1 1 220px;font:16px Inter,sans-serif;padding:12px 16px;border-radius:12px;border:2px solid #231F20;background:#fff;color:#231F20;min-height:48px}
+.srch span{align-self:center;font-weight:600}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-weight:600}
+.stats b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block;line-height:1}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero svg{max-width:420px;margin:0 auto}}
+</style>
+<header class="band hero">
+ <div class="in">
+  <div>
+   <img class="logo" src="assets/ma-black.svg" alt="Maker's Asylum">
+   <h1>3D Printing Wiki</h1>
+   <p>Tips, fixes, design rules, laser cutting and good things to make, for Maker's Asylum students and members working on Bambu Lab printers with Bambu Studio.</p>
+   <div class="srch"><input id="q" type="search" placeholder="Filter: stringing, PETG, tolerance…" aria-label="Filter the wiki"><span id="cnt"></span></div>
+   <div class="stats"><div><b id="s-tips">0</b>tips &amp; fixes</div><div><b id="s-prints">0</b>useful prints</div><div><b>6</b>materials</div></div>
+  </div>
+  <svg viewBox="0 0 400 320" role="img" aria-label="A printer nozzle laying the top layer of a part on the build plate">
+   <defs>
+    <linearGradient id="noz" x1="0" x2="1"><stop offset="0" stop-color="#e9c46a"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+    <linearGradient id="blk" x1="0" x2="1"><stop offset="0" stop-color="#3a3d43"/><stop offset="1" stop-color="#1b1d20"/></linearGradient>
+    <linearGradient id="pla" x1="0" x2="1"><stop offset="0" stop-color="#d4ff4f"/><stop offset="1" stop-color="#9cc61c"/></linearGradient>
+   </defs>
+   <ellipse cx="200" cy="292" rx="185" ry="16" fill="#231F20" opacity=".2"/>
+   <path d="M20 262 L380 262 L360 290 L40 290 Z" fill="#1b1d20"/>
+   <path d="M20 262 L380 262 L378 268 L22 268 Z" fill="#4a4d54"/>
+   <g fill="#2b2e33" opacity=".7"><circle cx="60" cy="279" r="2"/><circle cx="110" cy="281" r="2"/><circle cx="300" cy="280" r="2"/><circle cx="340" cy="278" r="2"/></g>
+   <g id="layers"></g>
+   <path d="M120 148 Q200 140 286 148" stroke="#231F20" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="232" y="10" width="92" height="70" rx="10" fill="url(#blk)"/>
+   <rect x="232" y="10" width="10" height="70" rx="5" fill="#55595f"/>
+   <g fill="#55595f"><rect x="252" y="20" width="62" height="5" rx="2"/><rect x="252" y="32" width="62" height="5" rx="2"/><rect x="252" y="44" width="62" height="5" rx="2"/></g>
+   <rect x="262" y="80" width="32" height="26" fill="#9aa0a8"/>
+   <rect x="262" y="80" width="8" height="26" fill="#c9ced4"/>
+   <path d="M264 106 L292 106 L284 134 L272 134 Z" fill="url(#noz)"/>
+   <path d="M272 134 L284 134 L280 144 L276 144 Z" fill="#8a5f19"/>
+   <circle cx="278" cy="146" r="4" fill="#231F20"/>
+   <text x="18" y="34" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" fill="#231F20">0.4 mm nozzle</text>
+   <path d="M120 30 Q200 20 262 112" stroke="#231F20" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+   <text x="296" y="222" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" fill="#231F20">0.2 mm layers</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav{position:static;background:var(--dk);color:#fff;border-bottom:4px solid var(--y)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+nav a{text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover{background:#ffffff1f}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+</style>
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#start">First print</a><a href="#fix">Troubleshooting</a><a href="#slicer">Slicer settings</a><a href="#sources">From sources</a><a href="#calibrate">Calibration</a><a href="#design">Design rules</a><a href="#materials">Materials</a><a href="#fab">How things are made</a><a href="#processes">Print processes</a><a href="#laser">Laser cutting</a><a href="#exercises">Exercises</a><a href="#prints">Useful prints</a><a href="#ideas">Project ideas</a><a href="#rules">Lab rules</a><a href="#links">References</a>
+</div></nav>
+
+<style>
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:14px;padding:14px 16px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);color:#231F20;font:700 20px "Space Grotesk",sans-serif}
+.steps p{margin:2px 0 0;color:var(--mut)}
+</style>
+<section class="band" id="start"><div class="in">
+ <h2>A good first print starts before you hit Print</h2>
+ <p class="lede">Run this every time, especially on a shared printer someone else used last.</p>
+ <ol class="steps" id="l-start"></ol>
+</div></section>
+
+<style>
+#fix{background:var(--alt)}
+#fix .card{background:var(--bg)}
+.fixes li{margin-top:4px}
+.sym{color:var(--mut);font-size:15px}
+</style>
+<section class="band" id="fix"><div class="in">
+ <h2>Troubleshooting: most failures have one of a few causes</h2>
+ <p class="lede">Find the symptom, then work down the fixes in order. The first fix is the most likely one. Clean the plate before anything else.</p>
+ <div class="grid" id="l-fix"></div>
+</div></section>
+
+<section class="band" id="slicer"><div class="in">
+ <h2>Bambu Studio settings worth knowing</h2>
+ <p class="lede">The system presets are good. Change one setting at a time, and know which one you changed.</p>
+ <div class="grid" id="l-slicer"></div>
+</div></section>
+
+<style>
+#sources{background:var(--alt)}
+.src{background:var(--bg);border-radius:14px;padding:22px;margin-top:16px}
+.src h3{font-size:24px;margin:4px 0 6px}
+.meta{color:var(--mut);font-size:15px;margin:0 0 12px}
+.meta a{font-weight:600}
+.gist{max-width:75ch;margin:0 0 14px}
+.src table td:nth-child(2),.src table td:nth-child(3){white-space:nowrap}
+.src .note{background:var(--alt)}
+.credit{font-size:14px;color:var(--mut);margin:12px 0 0}
+.credit a{font-weight:600}
+</style>
+<section class="band" id="sources"><div class="in">
+ <h2>From sources: tips we’ve collected</h2>
+ <p class="lede">Useful settings and tricks from videos, articles and forums, summarised in our own words. Every tip credits its creator and links to the original; all rights stay with them.</p>
+ <div id="l-src"></div>
+</div></section>
+
+<style>
+#calibrate{background:var(--dk);color:#f3f1ee}
+#calibrate .lede{color:#cfcbc7}
+#calibrate .steps li{background:#322d2e}
+#calibrate .steps p{color:#cfcbc7}
+
+</style>
+<section class="band" id="calibrate"><div class="in">
+ <h2>Calibrate in this order, and only when needed</h2>
+ <p class="lede">Bambu printers auto-calibrate a lot. Do these for a new brand or type of filament, a new nozzle, or when prints look off. Each step assumes the one before it is right.</p>
+ <ol class="steps" id="l-cal"></ol>
+</div></section>
+
+<style>
+.rule .num{display:block;margin:2px 0 4px}
+</style>
+<section class="band" id="design"><div class="in">
+ <h2>Design for printing: shape the part for how it’s made</h2>
+ <p class="lede">Numbers are starting points for a 0.4 mm nozzle and 0.2 mm layers. Print a small test before a big part, because every printer and filament is a little different.</p>
+ <div class="grid" id="l-design"></div>
+</div></section>
+
+<style>
+#materials{background:var(--alt)}
+.tw{background:var(--bg);border-radius:14px;padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-size:15px;background:var(--y);color:#231F20}
+td{color:var(--mut)}
+td:first-child{font-weight:700;color:var(--ink)}
+@media(min-width:601px){td:nth-child(2),td:nth-child(3){white-space:nowrap}}
+.note{font-size:15px;color:var(--mut);margin-top:14px;background:var(--bg);border-left:4px solid var(--y);padding:10px 14px}
+</style>
+<section class="band" id="materials"><div class="in">
+ <h2>Materials: start with PLA, move on for a reason</h2>
+ <p class="lede">Pick a material by what the part has to survive: heat, sun, bending, impact. Then use the matching Bambu Studio filament preset. Temperatures are typical ranges; the spool label wins.</p>
+ <div class="tw"><table class="stack" id="l-mat"><thead><tr><th>Material</th><th>Nozzle</th><th>Bed</th><th>Plate &amp; setup</th><th>Good for</th><th>Watch out</th></tr></thead><tbody></tbody></table></div>
+ <p class="note">Hygroscopic filaments (PETG, TPU, nylon/PA, PVA) absorb moisture. Wet filament pops, strings and prints weak. Dry it and store it sealed with desiccant.</p>
+</div></section>
+
+<style>
+.deck{display:inline-block;margin:0 0 24px;font:600 15px "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--dk);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
+.deck:hover{background:#000}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.duo .card:last-child{background:var(--y);color:#231F20}
+.duo .card:last-child p{color:#231F20}
+.ext{font:700 26px "Space Grotesk",sans-serif;margin:0}
+h3.sub{margin:32px 0 12px;font-size:22px}
+#processes .card{background:var(--bg)}
+</style>
+<section class="band" id="fab"><div class="in">
+ <h2>How things are made: four families of manufacturing</h2>
+ <p class="lede">Almost everything around you was molded, machined, joined or formed. 3D printing and laser cutting are the newest members of the family.</p>
+ <div class="grid">
+  <article class="card" data-s="molding injection blow casting mold"><span class="tag">Molding</span><h3>Shape it in a mold</h3><p>Material is melted or mixed into a liquid, forced or poured into a mold, then cools or cures. Injection molding makes bottle caps, buttons and toys in seconds once the (expensive) mold exists.</p></article>
+  <article class="card" data-s="machining cnc milling lathe turning drilling subtractive"><span class="tag">Machining</span><h3>Cut it from a block</h3><p>A spinning tool removes material from a solid block: milling, turning on a lathe, drilling. CNC means a computer drives the tool from a file.</p></article>
+  <article class="card" data-s="joining welding soldering brazing screws fasteners glue joinery"><span class="tag">Joining</span><h3>Fix parts together</h3><p>Welding fuses metal; soldering and brazing bond with a filler metal; screws, rivets and clips can come apart; glue and wood joints like finger joints hold laser-cut boxes.</p></article>
+  <article class="card" data-s="shearing forming punching bending press brake deep drawing sheet"><span class="tag">Shearing &amp; forming</span><h3>Cut or bend sheet</h3><p>Shearing cuts straight lines, punching pushes shapes out through a die, a press brake bends, deep drawing stretches sheet into cans. Almost no waste.</p></article>
+ </div>
+ <div class="duo">
+  <article class="card" data-s="subtractive machining laser cutting cnc waste"><h3>Subtractive</h3><p>Start with more and remove material: machining, CNC, laser cutting. Strong and precise for simple shapes, but wasteful and hard to reach inside cavities.</p></article>
+  <article class="card" data-s="additive 3d printing layers"><h3>Additive</h3><p>Build up layer by layer: 3D printing. Complex and hollow shapes are easy, there is little waste and no tooling, but each part is slower.</p></article>
+ </div>
+</div></section>
+
+<section class="band" id="processes" style="background:var(--alt)"><div class="in">
+ <h2>3D printing processes: SLS, SLA and FDM</h2>
+ <p class="lede">All three build in layers. They differ in what the layers are made of and how each one is fused. Our Bambu printers are FDM.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Process</th><th>How it works</th><th>Layer height</th><th>Surface</th><th>Supports</th><th>Best for</th></tr></thead><tbody>
+  <tr data-s="sls selective laser sintering nylon powder"><td>SLS · selective laser sintering</td><td>A laser fuses nylon powder; a roller spreads each new layer</td><td>About 0.1 mm</td><td>Matte, slightly grainy</td><td>None: loose powder holds the part</td><td>Strong working parts, interlocking and moving parts</td></tr>
+  <tr data-s="sla stereolithography resin dlp uv"><td>SLA · stereolithography</td><td>Light hardens liquid photopolymer resin, one slice at a time</td><td>0.025–0.1 mm</td><td>Very smooth</td><td>Needed</td><td>Fine detail, jewellery masters, dental models</td></tr>
+  <tr data-s="fdm fused deposition modelling filament nozzle"><td>FDM · fused deposition modelling</td><td>A hot nozzle squeezes melted filament in lines</td><td>0.1–0.3 mm</td><td>Visible layer lines</td><td>Needed beyond about 45°</td><td>Prototypes, jigs, everyday parts</td></tr>
+ </tbody></table></div>
+ <p class="note">Resin (SLA) safety: uncured resin irritates skin. Wear gloves, ventilate, wash parts in IPA and cure them under UV.</p>
+ <h3 class="sub">From idea to object</h3>
+ <ol class="steps">
+  <li data-s="design cad tinkercad fusion freecad"><div><h3>Design</h3><p>Model the part in CAD: Tinkercad to start; Fusion 360 or FreeCAD next; SolidWorks and Creo in industry; OpenSCAD if you like code.</p></div></li>
+  <li data-s="export stl 3mf mesh file format"><div><h3>Export</h3><p>Save a mesh, usually .STL or .3MF (3MF keeps units and settings).</p></div></li>
+  <li data-s="slice bambu studio gcode"><div><h3>Slice</h3><p>Bambu Studio cuts it into layers and writes the G-code the printer follows.</p></div></li>
+  <li data-s="print"><div><h3>Print</h3><p>Watch the first layer; the printer builds the rest.</p></div></li>
+  <li data-s="post processing sand paint supports inserts"><div><h3>Finish</h3><p>Remove supports, sand (120 grit up to 400+), prime and paint, add heat-set inserts.</p></div></li>
+ </ol>
+ <h3 class="sub">File formats</h3>
+ <div class="grid">
+  <article class="card" data-s="stl file format mesh"><p class="ext">.stl</p><p>Triangle mesh; most common; no units, colours or settings.</p></article>
+  <article class="card" data-s="obj file format mesh colour texture"><p class="ext">.obj</p><p>Mesh that can carry colour and texture.</p></article>
+  <article class="card" data-s="amf file format"><p class="ext">.amf</p><p>XML mesh with colours and materials; rarely used now.</p></article>
+  <article class="card" data-s="3mf file format bambu project"><p class="ext">.3mf</p><p>Mesh plus units, colours and print settings; Bambu Studio’s project format.</p></article>
+  <article class="card" data-s="step stp file format cad solid"><p class="ext">.step</p><p>Exact solid CAD geometry for parts you will edit again.</p></article>
+ </div>
+</div></section>
+
+<style>
+#laser{background:var(--dk);color:#f3f1ee}
+#laser .lede{color:#cfcbc7}
+#laser .card{background:#322d2e}
+#laser .card p,#laser .card li{color:#d8d4d0}
+#laser .tag{background:#FCBF15;color:#231F20}
+#laser .card ul{padding-left:20px}
+.club{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
+.club b{font:700 44px/1 "Space Grotesk",sans-serif;color:#FCBF15;display:block;margin-bottom:6px}
+</style>
+<section class="band" id="laser"><div class="in">
+ <h2>Laser cutting: cut with light, straight from a drawing</h2>
+ <p class="lede">A focused beam burns a thin line through sheet material. Mirrors carry the beam from the tube to the moving head; a lens focuses it; air assist blows away smoke.</p>
+ <div class="grid">
+  <article class="card" data-s="laser materials wood mdf plywood acrylic paper card fabric leather"><span class="tag">Safe to cut</span><h3>Cut and engrave</h3><p>Wood, MDF, plywood, acrylic, paper, card, fabric and leather.</p></article>
+  <article class="card" data-s="laser never cut pvc vinyl polycarbonate abs chlorine toxic"><span class="tag">Never cut</span><h3>Toxic or dangerous</h3><p>PVC or vinyl (gives off chlorine gas), polycarbonate, ABS, or any sheet you can’t identify. Ask a mentor first.</p></article>
+  <article class="card" data-s="vector raster engrave cut score"><span class="tag">Vector vs raster</span><h3>Lines cut, fills engrave</h3><p>Vector lines are traced once: use them to cut and score. Raster fills are swept line by line like a printer: use them to engrave areas, text and photos.</p></article>
+  <article class="card" data-s="power speed test grid char kerf"><span class="tag">Power vs speed</span><h3>Energy per millimetre</h3><p>More power or slower speed means deeper, darker cuts. Too much chars the edges; too little leaves parts attached. Run a test grid on every new material.</p></article>
+  <article class="card" data-s="lightburn software svg dxf ai dwg pdf inkscape colour layers"><span class="tag">Software</span><h3>Draw, export, run</h3><p>Draw in Inkscape, CorelDRAW, Illustrator or CAD; export .svg, .dxf, .ai, .dwg or .pdf; set power and speed per colour in LightBurn. Frame the job before you fire.</p></article>
+  <article class="card" data-s="laser settings black cut red engrave 720 2400"><span class="tag">Workshop settings</span><h3>Black cuts, red engraves</h3><p>Black: cut at 720 mm/min, 60% power. Red: engrave at 2400 mm/min, 30% power. Check against a test grid for your sheet.</p></article>
+ </div>
+ <h3 class="sub">Parts of the machine: remember CLUB</h3>
+ <div class="club">
+  <article class="card" data-s="chiller club laser tube cool"><b>C</b><h3>Chiller</h3><p>Pumps cool water around the laser tube so it doesn’t overheat.</p></article>
+  <article class="card" data-s="laser club machine tube head"><b>L</b><h3>Laser</h3><p>The machine moves the head; the tube makes the beam.</p></article>
+  <article class="card" data-s="ups club power spikes"><b>U</b><h3>UPS</h3><p>Smooths power spikes and cuts that can damage the tube.</p></article>
+  <article class="card" data-s="blower club fumes smoke extraction"><b>B</b><h3>Blower</h3><p>Pulls toxic smoke and fumes out of the machine. Chiller and blower on before you fire.</p></article>
+ </div>
+</div></section>
+
+<style>
+.ex ol{margin:8px 0 0;padding-left:22px}
+.ex li{margin-bottom:6px}
+</style>
+<section class="band" id="exercises"><div class="in">
+ <h2>Exercises: a stamp and a laser-cut part</h2>
+ <p class="lede">The two hands-on tasks from the residency’s digital fabrication session.</p>
+ <div class="duo ex">
+  <article class="card" data-s="exercise rubber stamp 3d print mirror text 60 25"><span class="tag">3D printing</span><h3>Design your own rubber stamp</h3><ol>
+   <li>Sketch a 60 × 25 mm rectangle and extrude it 1 mm.</li>
+   <li>Insert text: 16 mm tall for one line, or 8 mm per line for two (3 mm gap). Keep 3 mm clear of every edge.</li>
+   <li>Font: Arial or Roboto, bold. Mirror the text, then extrude it 1.5 mm.</li>
+   <li>Export as STL (File › Export › STL) and slice it in Bambu Studio.</li>
+   <li>Email the STL and G-code to production@makersasylum.com.</li>
+   <li>Assemble it on the stamp handle and rough the letters on 120-grit paper.</li>
+  </ol></article>
+  <article class="card" data-s="exercise laser lightburn dxf name"><span class="tag" style="background:#231F20;color:#FCBF15">Laser cutting</span><h3>Put your name on a laser-cut part</h3><ol>
+   <li>Download LightBurn (lightburnsoftware.com), accept the free trial and set up a dummy machine.</li>
+   <li>Import the DXF (File › Import).</li>
+   <li>Add your name inside the small red rectangle and make the text red too. Don’t change any other colour.</li>
+   <li>Black cuts at 720 mm/min, 60%; red engraves at 2400 mm/min, 30%.</li>
+   <li>Export as DXF and email it to production@makersasylum.com.</li>
+   <li>Ask a mentor for your parts and assemble them.</li>
+  </ol></article>
+ </div>
+</div></section>
+
+<style>
+.pr a{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<section class="band" id="prints"><div class="in">
+ <h2>Useful prints that earn their filament</h2>
+ <p class="lede">Prints that get used every day in a workshop, classroom or home. Links go to the model page or to a MakerWorld search where many good versions exist.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="l-prints"></div>
+</div></section>
+
+<style>
+#ideas{background:var(--dk);color:#f3f1ee}
+#ideas .lede{color:#cfcbc7}
+#ideas .card{background:#322d2e}
+#ideas .card p{color:#d8d4d0}
+#ideas .tag{background:#FCBF15;color:#231F20}
+</style>
+<section class="band" id="ideas"><div class="in">
+ <h2>Project ideas that teach one skill each</h2>
+ <p class="lede">Good for classes: each project is small, prints in a session and forces a specific design lesson.</p>
+ <div class="grid" id="l-ideas"></div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+ <h2>Lab rules for shared printers</h2>
+ <p class="lede">Short enough to print and stick on the wall next to the machines.</p>
+ <ol class="steps" id="l-rules"></ol>
+</div></section>
+
+<style>
+#links{background:var(--alt)}
+#links ul{columns:2 300px;padding-left:20px;margin:0}
+#links li{margin-bottom:8px;break-inside:avoid}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:4px solid var(--y)}
+footer img{width:150px;height:auto;background:#fff;padding:8px 10px;border-radius:8px}
+</style>
+<section class="band" id="links"><div class="in">
+ <h2>References</h2>
+ <p class="lede">Where to go deeper.</p>
+ <ul>
+  <li><a href="https://wiki.bambulab.com/en/home">Bambu Lab Wiki</a>: official guides, maintenance and error codes for every model</li>
+  <li><a href="https://wiki.bambulab.com/en/software/bambu-studio/calibration_flow_rate">Bambu Wiki: flow rate calibration</a></li>
+  <li><a href="https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa">Bambu Wiki: flow dynamics (pressure advance) calibration</a></li>
+  <li><a href="https://wiki.bambulab.com/en/bambu-studio/Calibration">Bambu Wiki: Bambu Studio calibration tools</a> (temperature tower, retraction, max volumetric speed)</li>
+  <li><a href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/calibration_guide">OrcaSlicer calibration guide</a>: the clearest explanation of each test and why the order matters</li>
+  <li><a href="https://lightburnsoftware.com">LightBurn</a>: laser cutter control software used in the laser exercise</li>
+  <li><a href="https://makerworld.com">MakerWorld</a>: models with ready-made Bambu print profiles</li>
+  <li><a href="https://www.printables.com">Printables</a>: large library of functional and maker models</li>
+  <li><a href="https://forum.bambulab.com">Bambu Lab community forum</a></li>
+ </ul>
+</div></section>
+</main>
+<footer><img src="assets/ma-color.svg" alt="Maker's Asylum"><span>3D Printing Wiki by Maker's Asylum · numbers are starting points, not laws. Test, note what worked, and add it here.</span></footer>
+
+<script src="sources.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const start=[
+['Check the nozzle and plate match the slicer','Bambu Studio warns if the installed nozzle size or plate type differs from the project. Fix it before printing.'],
+['Clean the build plate','Wash with warm water and dish soap, dry with a paper towel, and don’t touch the print area. Fingerprints are the top cause of parts not sticking.'],
+['Load the right filament in the right slot','Check the material and colour in the AMS or external spool match what the slicer shows. Wrong material type means wrong temperatures.'],
+['Orient the part','Biggest flat face down. Think about where supports go and which direction the part has to be strong (see Design rules).'],
+['Slice and read the preview','Scrub through the layers. Look for floating islands, missing supports, thin walls that vanished, and the print time and filament weight.'],
+['Watch the first layer','Stay for the first layer or two. Lines should be flat, slightly squished and touching each other. If not, stop and fix it now, not in three hours.'],
+['Let it cool before removing','Flex the plate once the part is cool. PLA pops off a cool textured plate easily. Never pry with a metal scraper on a textured plate.']
+];
+
+const fix=[
+['Won’t stick to the plate','Corners lift, first layer drags, spaghetti in the first minutes',['Clean the plate with soap and water','Use the right plate preset and bed temperature for the material','Add a brim for small footprints or sharp corners','Use glue stick on smooth plates (and as a release layer for PETG)','Slow the first layer and check the plate sits flat on its pins']],
+['Stringing','Thin hairs between parts of the print',['Dry the filament (especially PETG and TPU)','Lower nozzle temperature by 5–10 °C','Check retraction settings or run the retraction test','Reduce travel over open air: avoid crossing perimeters']],
+['Warping','Corners curl up, part rocks on a flat surface',['Close the enclosure door and lid for ABS/ASA; open them for PLA','Add a brim or mouse-ear corners','Round sharp corners in your design','Raise the bed temperature slightly; stop drafts from fans or AC']],
+['Spaghetti mid-print','Nest of loose filament, part knocked over',['Part lost adhesion: see “Won’t stick” above','Add supports or a brim to tall, thin parts','Check for overhangs that need support','Turn on spaghetti detection where available']],
+['Layer shifts','Layers stepped sideways at one height',['Make sure nothing is blocking the toolhead or the plate','Look for curled-up edges the nozzle can crash into','Check the belts, and slow down for very tall prints','Keep the printer on a stable surface']],
+['Under-extrusion','Gaps between lines, weak thin walls, missing layers',['Dry or replace the filament, and check the spool isn’t tangled','Reduce speed or max volumetric speed for that filament','Check for a partial clog: do a cold pull or clean the nozzle','Run flow rate calibration']],
+['Blobs and zits','Small bumps on the surface, often in a line',['Set seam position to aligned or back so the seam hides','Dry the filament','Run flow dynamics (pressure advance) calibration']],
+['Rough overhangs','Droopy, curled or messy undersides',['Keep overhangs under about 45° or add support','Increase part cooling (not for ABS/ASA)','Slow down overhangs and reduce layer height','Rotate the part so the overhang faces the cooling fan']],
+['Supports won’t come off','Supports fused to the part, scarring',['Use tree supports for organic shapes','Increase top Z distance slightly','Use a support interface, or PETG interface under PLA with the AMS','Use “support on build plate only” where possible']],
+['Elephant foot','Bottom layers bulge outward',['Turn on elephant foot compensation (around 0.15 mm)','Lower the bed temperature by 5 °C','Add a small chamfer to the bottom edge in your design']],
+['Clogged nozzle','Nothing comes out, clicking extruder',['Heat up and do a cold pull','Use the nozzle cleaning needle at printing temperature','Check for a tangled spool or grinding at the extruder','Never print abrasive filament (CF, GF, glow) on a stainless nozzle']],
+['Wavy walls / ringing','Ripples next to sharp corners',['Run the printer’s vibration compensation calibration','Slow down outer walls','Check the printer isn’t on a wobbly table']]
+];
+
+const slicer=[
+['Layer height','0.2 mm is the default. 0.12–0.16 for detail and smooth curves, 0.24–0.28 for fast drafts. Below 25% or above 75% of the nozzle width is risky.'],
+['Wall loops','2 is the default. Use 3–4 for strength: walls add more strength than infill does.'],
+['Infill density & pattern','15% gyroid or grid suits most parts. 25–40% for functional parts. Gyroid is strong in every direction and looks good for see-through parts.'],
+['Top and bottom shell layers','More top layers stop gaps over infill (pillowing). Set by thickness about 1 mm for clean tops.'],
+['Support type','Normal for flat, boxy overhangs; Tree for figures and organic shapes. Turn on “on build plate only” to stop supports growing on the part.'],
+['Support threshold angle','Default 30°. Faces flatter than this get support. Raise to 35–40° on a well-calibrated printer to save supports.'],
+['Brim','Auto brim decides for you. Force a brim for small contact area, tall thin parts or warp-prone materials.'],
+['Skirt','A loop around the part that primes the nozzle and shows the print area. Useful for checking first-layer flow.'],
+['Seam position','Aligned or Back hides the seam on one edge. Random scatters it, which can look fuzzy.'],
+['Ironing','The nozzle passes again over top surfaces to smooth them. Great for name tags and flat tops; adds time.'],
+['Modifiers & height range modifiers','Right-click a part to add a modifier: more infill around bolt holes, different settings over just one height.'],
+['Paint-on supports & seams','Paint exactly where supports, blockers or seams go instead of relying on auto. Saves filament and cleanup.'],
+['Variable layer height','Smaller layers only on curved areas, big layers on straight walls. Same quality, faster.'],
+['Print by object','Prints parts one at a time on the same plate, so one failure doesn’t ruin all. Watch the toolhead clearance height.'],
+['Arrange & auto-orient','Press A to arrange, and use auto-orient as a first guess. Always check the result yourself.'],
+['Filament for features','With the AMS, use a different material for support interfaces, or change colour at a layer for text and logos.']
+];
+
+const cal=[
+['Clean, tighten, update','Update printer firmware and Bambu Studio. Clean the plate and nozzle. Fixing hardware first saves wasted tests.'],
+['Printer self-calibration','Run the printer’s built-in calibration (bed levelling, vibration compensation, motor noise). Repeat after moving the printer.'],
+['Temperature tower','For a new filament brand, find the temperature with the best layer bonding and least stringing.'],
+['Flow dynamics (pressure advance)','Auto on most Bambu printers; P1 series uses the manual pattern. Fixes bulging or thin corners and blobs.'],
+['Flow rate','Fixes over- or under-extrusion on top surfaces. Auto calibration can’t read transparent, silk or sparkle filament; use the manual test for those.'],
+['Max volumetric speed','How fast this filament can melt. Too high causes under-extrusion at speed; too low wastes time.'],
+['Retraction','Only if stringing remains after drying the filament and setting temperature.'],
+['Save as a filament preset','Save the results as a named preset (brand, material, colour) so the next person benefits.']
+];
+
+const design=[
+['Overhangs','45°','Faces up to about 45° from vertical print without support. Beyond that, add support, a chamfer, or change orientation.'],
+['Bridges','≤ 10–20 mm','Straight spans between two supports print fine without support. Longer spans sag.'],
+['Chamfer bottom edges','0.5–1 mm','Fillets on the bottom edge create overhangs; chamfers don’t, and they hide elephant foot.'],
+['Clearance for sliding fits','0.2–0.3 mm','Gap per side between parts that slide or assemble. Use 0.1–0.15 for a press fit. Print a tolerance test first.'],
+['Print-in-place joints','0.3–0.4 mm','Gap between moving parts printed together (hinges, chains, fidgets). Too small fuses them.'],
+['Holes print small','+0.1–0.2 mm','Small vertical holes come out undersized. Oversize the hole in CAD, or drill or ream it to size after printing.'],
+['Horizontal holes','teardrop','Round holes on their side droop at the top. Use a teardrop or diamond top so it prints without support.'],
+['Minimum wall','≥ 0.8 mm','At least 2 lines wide (0.8 mm on a 0.4 nozzle). For strong parts, design walls in multiples of 0.4–0.45 mm.'],
+['Layer strength','weak in Z','Parts split between layers. Orient so the main load runs along the layers, not across them.'],
+['Embossed text','≥ 0.5 mm stroke','Raised text at least 0.5 mm wide and 0.4–0.6 mm tall. Bold, simple fonts print best. Engraved text needs to be even wider.'],
+['Pins and pegs','≥ 3 mm','Thin vertical pins snap and wobble. Print them lying down, or make them thicker and add a fillet at the base.'],
+['Snap-fits','flex along layers','Cantilever snaps must flex along the layer lines. PETG and nylon survive repeated flexing better than PLA.'],
+['Threads','≥ M8 printed','Print large threads directly. For M3–M6 use heat-set inserts or captive nuts, sized from the insert’s datasheet.'],
+['Captive nuts & magnets','+0.2 mm','Pockets for hex nuts or magnets need a little clearance. Insert them with a pause at a layer to trap them inside.'],
+['Split big parts','fit the plate','Cut large models into pieces with pins or dovetails. In Bambu Studio, use the Cut tool with connectors.'],
+['Self-supporting design','no supports','Design so each layer sits on the one below: angles, chamfers, arches and teardrops instead of flat ceilings.']
+];
+
+const mat=[
+['PLA','190–230 °C','35–65 °C','Textured PEI or cool plate. Enclosure open.','Prototypes, class projects, display models, jigs','Softens around 55 °C: don’t leave it in a hot car or the sun'],
+['PETG','230–260 °C','70–80 °C','Textured PEI; glue stick on smooth plates as a release layer.','Functional parts, outdoor, food containers, clips','Strings; sticks too well to smooth PEI and can rip it'],
+['TPU (flexible)','220–240 °C','30–40 °C','Print slowly. Most TPU feeds from an external spool, not the AMS.','Phone cases, gaskets, bumpers, feet, tyres','Hygroscopic; hard to feed; supports are hard to remove'],
+['ABS','240–270 °C','90–100 °C','Enclosure closed, fans low. Ventilate the room.','Heat-resistant parts, parts you’ll sand or acetone-smooth','Fumes and warping; not for an open classroom printer'],
+['ASA','240–270 °C','90–100 °C','Enclosure closed. Ventilate the room.','Outdoor parts: UV-stable, heat-resistant','Fumes and warping, like ABS'],
+['PLA-CF / PETG-CF / PA-CF','varies','varies','Hardened steel nozzle required. Dry nylon (PA) before printing.','Stiff, light, matte functional parts and jigs','Abrasive: wears out stainless nozzles fast']
+];
+
+const prints=[
+['Calibration','Built-in calibration tests','Bambu Studio’s Calibration tab prints flow, flow dynamics, temperature and retraction tests for you.','https://wiki.bambulab.com/en/bambu-studio/Calibration','Bambu Wiki'],
+['Calibration','Yolo flow ratio calibration','A faster one-pass alternative to Studio’s two-pass flow test, with a ready Bambu profile.','https://makerworld.com/en/models/1695567','MakerWorld'],
+['Calibration','Tolerance test','Shows the clearance your printer needs for sliding and press fits before you design an assembly.','https://makerworld.com/en/search/models?keyword=tolerance%20test','Search MakerWorld'],
+['Calibration','Overhang & bridge test','One small print that shows how steep and how long your printer can go without support.','https://makerworld.com/en/search/models?keyword=overhang%20bridge%20test','Search MakerWorld'],
+['Organisation','GRIPS Gridfinity baseplate generator','Makes Gridfinity baseplates of any size, split into interlocking pieces that fit your printer.','https://makerworld.com/en/models/704997-grips-gridfinity-interlocking-baseplate-system','MakerWorld'],
+['Organisation','Parametric Gridfinity baseplate','Set rows, height and countersunk screw holes in MakerWorld’s Customize tab.','https://makerworld.com/en/models/1703065','MakerWorld'],
+['Organisation','GridFlock','Open-source Gridfinity baseplate generator for small printer beds, with puzzle connectors and press-fit magnets.','https://github.com/yawkat/gridflock','GitHub'],
+['Organisation','Gridfinity bins','Modular bins on a 42 mm grid for drawers of screws, components and tools.','https://makerworld.com/en/search/models?keyword=gridfinity%20bin','Search MakerWorld'],
+['Organisation','Multiboard','Wall-mounted pegboard system with a huge library of holders, hooks and shelves.','https://www.multiboard.io','multiboard.io'],
+['Organisation','Cable clips & desk cable trays','Tiny prints that tidy up the cables on every lab bench.','https://makerworld.com/en/search/models?keyword=cable%20clip','Search MakerWorld'],
+['Workshop','Filament swatches','Print one for every spool so you can see the real colour and finish before choosing.','https://makerworld.com/en/search/models?keyword=filament%20swatch','Search MakerWorld'],
+['Workshop','Nozzle & tool holder','Keeps spare nozzles, hex keys and the scraper next to the printer.','https://makerworld.com/en/search/models?keyword=bambu%20tool%20holder','Search MakerWorld'],
+['Workshop','Heat-set insert tools','Guides and tips that press inserts in straight with a soldering iron.','https://makerworld.com/en/search/models?keyword=heat%20set%20insert%20tool','Search MakerWorld'],
+['Workshop','Soldering helping hands','Holds boards and wires steady for the electronics bench.','https://makerworld.com/en/search/models?keyword=helping%20hands%20soldering','Search MakerWorld'],
+['Workshop','Painting cones','Small stands that lift parts so paint doesn’t mark the bottom.','https://makerworld.com/en/search/models?keyword=painting%20cones','Search MakerWorld'],
+['Workshop','Spool holder & dry box','Holds spools off the floor, or seals them with desiccant against moisture.','https://makerworld.com/en/search/models?keyword=dry%20box%20spool','Search MakerWorld'],
+['Electronics','Project enclosure generator','Parametric boxes for Arduino, ESP32 and Raspberry Pi projects with mounting posts.','https://makerworld.com/en/search/models?keyword=parametric%20project%20box','Search MakerWorld'],
+['Electronics','Raspberry Pi & Arduino cases','Ready-made cases for common boards, many with GPIO access.','https://makerworld.com/en/search/models?keyword=raspberry%20pi%20case','Search MakerWorld'],
+['Classroom','Print-in-place models','Hinges, chains and fidgets that come off the plate already moving. Great for showing tolerances.','https://makerworld.com/en/search/models?keyword=print%20in%20place','Search MakerWorld'],
+['Classroom','Custom name tags & keychains','Teaches text, multi-colour layer changes and ironing in one short print.','https://makerworld.com/en/search/models?keyword=name%20tag%20keychain','Search MakerWorld'],
+['Classroom','Phone stand','A quick design challenge with angles, overhangs and a cable slot.','https://makerworld.com/en/search/models?keyword=phone%20stand','Search MakerWorld'],
+['Home','Hooks, clips and replacement parts','The everyday win: print the small broken part instead of buying a whole new thing.','https://makerworld.com/en/search/models?keyword=replacement%20part','Search MakerWorld']
+];
+
+const ideas=[
+['Overhangs','Self-supporting tower','Design a tower with a balcony, arch and window that prints without any supports.'],
+['Tolerances','Box with a sliding lid','Find the right clearance so the lid slides smoothly but doesn’t fall out.'],
+['Print-in-place','Hinge or articulated creature','Moving joints printed in one go. Test clearances until nothing fuses.'],
+['Strength & orientation','Hook challenge','Design a hook, print it two ways and test which orientation holds more weight.'],
+['Measuring','Replacement part','Measure a real broken object with calipers and model a replacement that fits first time.'],
+['Assembly','Snap-fit case for a circuit board','Mounting posts, a USB cut-out and a lid that snaps closed.'],
+['Multi-material','Two-colour badge','Use a colour change at a layer height or the AMS for a logo or name.'],
+['Flexible parts','TPU bumper or grip','Learn how flexible material prints and how wall thickness changes the stiffness.'],
+['Large parts','Split model with connectors','Cut a model bigger than the plate and join it with pins or dovetails.'],
+['Parametric design','Customisable organiser','Build a model where changing one number resizes the whole thing.']
+];
+
+const rules=[
+['Ask before you print','Check the queue and get approval for long prints (over about 4 hours) or big filament use.'],
+['Stay for the first layer','Most failures show in the first few minutes. Stop bad prints early.'],
+['Never touch a hot nozzle or bed','The nozzle runs above 200 °C. Wait for it to cool before maintenance.'],
+['Ventilate for ABS and ASA','Print these only in an enclosed printer, in a ventilated room.'],
+['Clean up after yourself','Remove your print, clear supports and scraps, and leave the plate clean.'],
+['Report problems','A clog, odd noise or damaged plate goes in the log straight away, not to the next person.'],
+['Label your filament','Return spools sealed with desiccant, labelled with material and date opened.'],
+['Name your files','Use team number and project name in your file names so prints are easy to find.']
+];
+
+$('l-start').innerHTML=start.map(([t,d])=>`<li data-s="${esc(t+' '+d)}"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+$('l-fix').innerHTML=fix.map(([t,s,f])=>`<article class="card" data-s="${esc(t+' '+s+' '+f.join(' '))}"><h3>${esc(t)}</h3><p class="sym">${esc(s)}</p><ul class="fixes">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+$('l-slicer').innerHTML=slicer.map(([t,d])=>`<article class="card" data-s="${esc(t+' '+d)}"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('l-cal').innerHTML=cal.map(([t,d])=>`<li data-s="${esc(t+' '+d)}"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+$('l-design').innerHTML=design.map(([t,n,d])=>`<article class="card rule" data-s="${esc(t+' '+n+' '+d)}"><h3>${esc(t)}</h3><span class="num">${esc(n)}</span><p>${esc(d)}</p></article>`).join('');
+$('l-mat').tBodies[0].innerHTML=mat.map(r=>`<tr data-s="${esc(r.join(' '))}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('l-prints').innerHTML=prints.map(([c,t,d,u,l])=>`<article class="card pr" data-c="${esc(c)}" data-s="${esc(c+' '+t+' '+d)}"><span class="tag">${esc(c)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></p></article>`).join('');
+$('l-ideas').innerHTML=ideas.map(([k,t,d])=>`<article class="card" data-s="${esc(k+' '+t+' '+d)}"><span class="tag">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('l-rules').innerHTML=rules.map(([t,d])=>`<li data-s="${esc(t+' '+d)}"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+
+$('s-tips').textContent=fix.length+slicer.length+design.length;
+$('s-prints').textContent=prints.length;
+
+const cats=['All',...new Set(prints.map(p=>p[0]))];
+let cat='All';
+$('chips').innerHTML=cats.map(c=>`<button type="button" id="c-${esc(c)}" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+
+const src=window.SOURCES||[];
+$('l-src').innerHTML=src.map(o=>`<article class="src" id="${esc(o.id)}" data-s="${esc([o.title,o.creator,o.topic,o.gist,o.settings.map(x=>x.name+' '+x.why).join(' ')].join(' '))}">
+<span class="tag">${esc(o.topic)}</span><h3>${esc(o.title)}</h3>
+<p class="meta">${esc(o.creator)} · ${esc(o.platform)} · <a href="${esc(o.url)}" target="_blank" rel="noopener">Watch the original →</a> · added ${esc(o.added)}<br>Setup: ${esc(o.setup)}</p>
+<p class="gist">${esc(o.gist)}</p>
+<div class="tw"><table class="stack"><thead><tr><th>Setting</th><th>Before</th><th>His value</th><th>Why</th></tr></thead><tbody>${o.settings.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.from)}</td><td>${esc(x.to)}</td><td>${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">${esc(o.caution)}</p><p class="credit"><b>Credit:</b> ${esc(o.credit||o.creator)} <a href="${esc(o.url)}" target="_blank" rel="noopener">Original source</a></p></article>`).join('');
+const items=[...document.querySelectorAll('[data-s]')];
+const apply=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ let n=0;
+ for(const el of items){
+  const okQ=!q||el.dataset.s.toLowerCase().includes(q);
+  const okC=!el.dataset.c||cat==='All'||el.dataset.c===cat;
+  const show=okQ&&okC;
+  el.classList.toggle('hide',!show);
+  if(show)n++;
+ }
+ $('cnt').textContent=q?`${n} match${n===1?'':'es'}`:'';
+};
+$('q').addEventListener('input',apply);
+$('chips').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ cat=b.dataset.c;
+ for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);
+ apply();
+});
+
+const lay=$('layers');
+const ns='http://www.w3.org/2000/svg';
+const cols=['#231F20','#414042','#2e2a2b'];
+for(let i=0;i<14;i++){
+ const y=256-i*7.6,w=170-Math.sin(i/13*Math.PI)*-24-i*1.5,x=200-w/2-6;
+ const r=document.createElementNS(ns,'rect');
+ r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',6.4);r.setAttribute('rx',3.2);
+ r.setAttribute('fill',cols[i%3]);lay.appendChild(r);
+}
+}
+</script>
+</body>
+</html>
