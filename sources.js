@@ -3,6 +3,26 @@
 // Keep "gist" in our own words and link to the original; don't paste the creator's text or upload their media.
 window.SOURCES = [
   {
+    id: "nexuslabs-brim-ears",
+    title: "Brim ears: stop corners lifting without a full brim",
+    creator: "NexusLabs3d",
+    platform: "Facebook reel, in English",
+    credit: "Animation and explanation by NexusLabs3d. All rights in the original video belong to the creator; this is our own summary.",
+    url: "https://www.facebook.com/share/r/1CkmLBvBnu/",
+    added: "2026-12-24",
+    topic: "Adhesion and warping",
+    setup: "Any FDM printer; shown with a Bambu-style slicer",
+    gist: "Explains why the corners of a print lift even after a perfect first layer, and fixes it with brim ears: small round tabs added only at the corners, instead of a brim all the way around.",
+    points: [
+      { name: "Why corners lift", why: "As layers cool, the plastic shrinks and pulls inward. The first layer is stuck to the plate, so the pull fights its grip." },
+      { name: "Why corners first", why: "A corner has the least contact area and takes the most stress. Where the pull beats the grip, the corner peels up." },
+      { name: "Brim ear", why: "A small round tab on the first layer only, placed at the corner. It adds contact area exactly where the part needs grip." },
+      { name: "Ear vs full brim", why: "In the video's example a full brim adds about 175 mm of filament, one ear about 12 mm. There's also just one small tab to snip off, not a whole outline to clean up." },
+      { name: "In the slicer", why: "In Bambu Studio, use the Brim Ears tool (or brim type Mouse ear) and click to place an ear on each sharp corner." }
+    ],
+    caution: "Ears help sharp corners on boxy parts. For warp-prone materials like ABS and ASA, a full brim and a closed enclosure may still be needed."
+  },
+  {
     id: "hugo-lopes-support-settings",
     title: "Support settings for clean undersides",
     creator: "Hugo Lopes 3D",
