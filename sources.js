@@ -3,6 +3,26 @@
 // Keep "gist" in our own words and link to the original; don't paste the creator's text or upload their media.
 window.SOURCES = [
   {
+    id: "truetosize-scanner-calibration",
+    title: "TrueToSize: calibrate a printer with a flatbed scanner",
+    creator: "RawMechatronicsOrg",
+    platform: "GitHub project, MIT licence, work in progress",
+    credit: "TrueToSize is by RawMechatronicsOrg, released under the MIT licence; it credits the idea of rebuilding relief from four flatbed scans to LUMEN-PS by Giorgi Samukashvili. This is our own summary.",
+    url: "https://github.com/RawMechatronicsOrg/TrueToSize",
+    added: "2026-12-26",
+    topic: "Calibration",
+    setup: "Author's Ender 3 with Clockwork 2 extruder, Klipper, 0.5 mm nozzle, PETG; not yet tried on a second machine",
+    gist: "Replaces calibrating by eye with measurement. You print a small test pattern, scan it on an ordinary flatbed scanner at 1200 dpi (about 21 µm per pixel), and a script measures the lines and suggests one setting to change. Then you repeat. It works because a line printed straight onto the plate has its height fixed by the nozzle gap, so its width tells you how much plastic actually came out.",
+    points: [
+      { name: "How it works", why: "Generator scripts write the test G-code plus a plan of every line; analysis scripts measure the scan against that plan; a viewer shows the surface relief in 3D." },
+      { name: "What it can measure", why: "Pressure advance, flow, maximum volumetric speed, nozzle height across the bed, elephant foot and ringing, each turned into a number instead of a guess." },
+      { name: "A lesson from the author's printer", why: "Line width varied about ±8% until the extruder drive gear was cleaned and greased, then about ±1%. A slipping gear looks like a settings problem, so check the hardware first." },
+      { name: "Try it without printing", why: "Install the requirements and run the pressure-advance scorer on the example scans in the repo; it should report zero at PA 0.0227." },
+      { name: "Before using it on our printers", why: "The G-code calls macros that exist only on the author's Klipper printer. Edit generators/printer.json first, and expect extra work for Bambu printers, which don't run Klipper." }
+    ],
+    caution: "Early-stage and tested on one printer, one scanner and one plastic. Treat it as a method to learn from and a project to watch, not a ready tool for the Bambu fleet. Our Calibration section is still the place to start."
+  },
+  {
     id: "nexuslabs-brim-ears",
     title: "Brim ears: stop corners lifting without a full brim",
     creator: "NexusLabs3d",
