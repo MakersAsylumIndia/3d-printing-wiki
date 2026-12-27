@@ -20,7 +20,12 @@ window.SOURCES = [
       { name: "Turn it on", why: "In Bambu Studio, search the settings for \"scarf seam\" and choose Contour (outer walls only) or Contour and hole (holes too). The default is None." },
       { name: "Where it helps most", why: "Smooth, curved surfaces like vases and cylinders. On parts with sharp corners, the seam can still hide in a corner on its own." }
     ],
-    caution: "Our note, not from the video: scarf seams work best once flow and pressure advance are calibrated, and can leave a faint smear on some materials. Test on a small cylinder before a big print."
+    caution: "From the further reading below, not the video: scarf seams add print time and work less well on sharp corners and overhangs, so the scarf guide recommends turning on Conditional scarf joint, which uses it only on smooth curves. Calibrate flow and pressure advance first, and test on a small cylinder.",
+    more: [
+      { label: "Scarf seam guide and test model (MakerWorld)", url: "https://makerworld.com/models/211686" },
+      { label: "Prusa Knowledge Base: seam position and scarf joints", url: "https://help.prusa3d.com/article/seam-position_151069" }
+    ],
+    noLink: "We couldn't find the original reel's link again; search NexusLabs3d on Facebook."
   },
   {
     id: "truetosize-scanner-calibration",

@@ -514,7 +514,7 @@ $('l-src').innerHTML=src.map(o=>`<article class="src" id="${esc(o.id)}" data-s="
 <p class="meta">${esc(o.creator)} · ${esc(o.platform)} · ${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Watch the original →</a> · `:''}added ${esc(o.added)}<br>Setup: ${esc(o.setup)}</p>
 <p class="gist">${esc(o.gist)}</p>
 ${o.settings?`<div class="tw"><table class="stack"><thead><tr><th>Setting</th><th>Before</th><th>Their value</th><th>Why</th></tr></thead><tbody>${o.settings.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.from)}</td><td>${esc(x.to)}</td><td>${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>`:''}${o.points?`<ul class="pts">${o.points.map(x=>`<li><b>${esc(x.name)}:</b> ${esc(x.why)}</li>`).join('')}</ul>`:''}
-<p class="note">${esc(o.caution)}</p><p class="credit"><b>Credit:</b> ${esc(o.credit||o.creator)}${o.url?` <a href="${esc(o.url)}" target="_blank" rel="noopener">Original source</a>`:''}</p></article>`).join('');
+<p class="note">${esc(o.caution)}</p>${o.more?`<p class="credit"><b>Further reading:</b> ${o.more.map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>`).join(' · ')}</p>`:''}<p class="credit"><b>Credit:</b> ${esc(o.credit||o.creator)}${o.url?` <a href="${esc(o.url)}" target="_blank" rel="noopener">Original source</a>`:(o.noLink?' '+esc(o.noLink):'')}</p></article>`).join('');
 const items=[...document.querySelectorAll('[data-s]')];
 const apply=()=>{
  const q=$('q').value.trim().toLowerCase();
