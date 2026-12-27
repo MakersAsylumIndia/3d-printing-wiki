@@ -3,6 +3,26 @@
 // Keep "gist" in our own words and link to the original; don't paste the creator's text or upload their media.
 window.SOURCES = [
   {
+    id: "nexuslabs-scarf-seam",
+    title: "Scarf seam: make the Z-seam almost disappear",
+    creator: "NexusLabs3d",
+    platform: "Facebook reel, in English",
+    credit: "Animation and explanation by NexusLabs3d. All rights in the original video belong to the creator; this is our own summary.",
+    url: "",
+    added: "2026-12-27",
+    topic: "Seams and surface finish",
+    setup: "Any FDM printer; setting shown in Bambu Studio",
+    gist: "Explains where the ugly vertical line on round prints comes from and how the scarf seam setting hides it, using the same trick woodworkers use to join two boards so the joint barely shows.",
+    points: [
+      { name: "Where the seam comes from", why: "Each layer is one loop, and the loop's two ends meet at a point. Stack a few hundred layers and those points line up into a visible line or bumps." },
+      { name: "The woodworking idea", why: "Joining two boards end to end leaves an obvious joint. A scarf joint overlaps them along a long, sloping cut instead, so the join is hard to see." },
+      { name: "Same thing in plastic", why: "The nozzle starts the loop with almost no plastic and slowly ramps up. When it comes back around, it tapers off right on top of that start, so there's no bump and no gap." },
+      { name: "Turn it on", why: "In Bambu Studio, search the settings for \"scarf seam\" and choose Contour (outer walls only) or Contour and hole (holes too). The default is None." },
+      { name: "Where it helps most", why: "Smooth, curved surfaces like vases and cylinders. On parts with sharp corners, the seam can still hide in a corner on its own." }
+    ],
+    caution: "Our note, not from the video: scarf seams work best once flow and pressure advance are calibrated, and can leave a faint smear on some materials. Test on a small cylinder before a big print."
+  },
+  {
     id: "truetosize-scanner-calibration",
     title: "TrueToSize: calibrate a printer with a flatbed scanner",
     creator: "RawMechatronicsOrg",
