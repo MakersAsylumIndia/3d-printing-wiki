@@ -2,7 +2,7 @@
 // To add a source: copy one object below, newest first, and fill it in, including "credit".
 // Keep "gist" in our own words and link to the original; don't paste the creator's text or upload their media.
 // Link to the team's "Suggest a tip" Google Form. Leave empty to hide the form button.
-window.WIKI_CONFIG = { formUrl: "" };
+window.WIKI_CONFIG = { formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeC-oiUznLqVPOAATNhZqg7dxtcQGKOXy28jbQB_kc6U-TkFA/viewform" };
 
 window.SOURCES = [
   {
