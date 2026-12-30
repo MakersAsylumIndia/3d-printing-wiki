@@ -10,7 +10,6 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161415);--ink:light-dark(#231F20,#f3f1ee);--mut:light-dark(#414042,#bdb9b5);--y:#FCBF15;--dk:#231F20;--alt:light-dark(#F8F8F8,#1f1c1d);--card:light-dark(#F8F8F8,#252223);--line:light-dark(#CCCCCC,#3a3637)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
 h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:8px}
@@ -87,15 +86,36 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 </header>
 
 <style>
-nav{position:static;background:var(--dk);color:#fff;border-bottom:4px solid var(--y)}
-nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
-nav a{text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap}
-nav a:hover{background:#ffffff1f}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+#menu-btn{position:fixed;top:14px;left:14px;z-index:30;width:48px;height:48px;border:0;border-radius:12px;background:var(--dk);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #0003}
+#menu-btn span,#menu-btn span::before,#menu-btn span::after{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;position:relative}
+#menu-btn span::before,#menu-btn span::after{content:"";position:absolute;left:0}
+#menu-btn span::before{top:-7px}#menu-btn span::after{top:7px}
+#scrim{position:fixed;inset:0;z-index:40;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;left:0;bottom:0;z-index:50;width:min(320px,86vw);background:var(--dk);color:#f3f1ee;transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;padding:18px 14px 28px;border-right:4px solid var(--y);visibility:hidden}
+#drawer.on{transform:none;visibility:visible}
+#drawer .top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
+#drawer .top b{font:700 20px "Space Grotesk",sans-serif}
+#menu-close{width:44px;height:44px;border:0;border-radius:10px;background:#ffffff14;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#drawer h4{margin:18px 8px 6px;font:500 13px "Space Grotesk",sans-serif;color:var(--y);letter-spacing:.06em;text-transform:uppercase}
+#drawer a{display:block;text-decoration:none;color:inherit;padding:11px 12px;border-radius:10px;font-weight:600;font-size:16px}
+#drawer a:hover{background:#ffffff14}
+#drawer a.cur{background:var(--y);color:#231F20}
+.hero{padding-top:max(84px,4vw)}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-<nav aria-label="Sections"><div class="scroll">
- <a href="#start">First print</a><a href="#fix">Troubleshooting</a><a href="#slicer">Slicer settings</a><a href="#sources">From sources</a><a href="#calibrate">Calibration</a><a href="#design">Design rules</a><a href="#materials">Materials</a><a href="#fab">How things are made</a><a href="#processes">Print processes</a><a href="#laser">Laser cutting</a><a href="#exercises">Exercises</a><a href="#prints">Useful prints</a><a href="#ideas">Project ideas</a><a href="#rules">Lab rules</a><a href="#links">References</a>
-</div></nav>
+<button id="menu-btn" type="button" aria-label="Open the section menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+<div id="scrim"></div>
+<nav id="drawer" aria-label="Sections">
+ <div class="top"><b>Sections</b><button id="menu-close" type="button" aria-label="Close the menu">×</button></div>
+ <h4>3D printing</h4>
+ <a href="#start">First print</a><a href="#fix">Troubleshooting</a><a href="#slicer">Slicer settings</a><a href="#sources">From sources</a><a href="#calibrate">Calibration</a><a href="#design">Design rules</a><a href="#materials">Materials</a>
+ <h4>Digital fabrication</h4>
+ <a href="#fab">How things are made</a><a href="#processes">Print processes</a><a href="#laser">Laser cutting</a><a href="#exercises">Exercises</a>
+ <h4>More</h4>
+ <a href="#prints">Useful prints</a><a href="#ideas">Project ideas</a><a href="#rules">Lab rules</a><a href="#links">References</a>
+</nav>
 
 <style>
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
@@ -545,6 +565,20 @@ for(let i=0;i<14;i++){
  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',6.4);r.setAttribute('rx',3.2);
  r.setAttribute('fill',cols[i%3]);lay.appendChild(r);
 }
+}
+</script>
+<script>
+{
+const btn=document.getElementById('menu-btn'),dr=document.getElementById('drawer'),sc=document.getElementById('scrim'),cl=document.getElementById('menu-close');
+const open=()=>{dr.classList.add('on');sc.classList.add('on');btn.setAttribute('aria-expanded','true');setTimeout(()=>cl.focus(),50)};
+const close=(back)=>{dr.classList.remove('on');sc.classList.remove('on');btn.setAttribute('aria-expanded','false');if(back)btn.focus()};
+btn.addEventListener('click',open);cl.addEventListener('click',()=>close(true));sc.addEventListener('click',()=>close(true));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))close(true)});
+dr.addEventListener('click',e=>{if(e.target.closest('a'))close(false)});
+const links=[...dr.querySelectorAll('a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const seen=new Map();
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target.id,e.isIntersecting));let cur=null;for(const id of map.keys()){if(seen.get(id)){cur=id;break}}links.forEach(a=>a.classList.toggle('cur',a===map.get(cur)))},{rootMargin:'-20% 0px -70% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
 }
 </script>
 </body>
