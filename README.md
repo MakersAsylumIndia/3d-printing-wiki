@@ -19,3 +19,12 @@ SLS/SLA/FDM, laser cutting, class exercises, useful prints and tips collected fr
 - `index.html`: the wiki page and its built-in content
 - `sources.js`: tips collected from outside sources
 - `assets/`: Maker's Asylum logos (fonts load from the main site's `/assets/fonts/`)
+
+## Team suggestions
+
+Teammates suggest tips through a Google Form. Answers land in the
+"3D Printing Wiki: tip submissions" Google Sheet, are drafted and reviewed
+there, and approved tips are added to `sources.js`.
+
+To show the **Suggest a tip** buttons on the wiki, put the form's link in
+`window.WIKI_CONFIG.formUrl` at the top of `sources.js`. Leave it empty to hide them.
