@@ -3,6 +3,28 @@
 // Keep "gist" in our own words and link to the original; don't paste the creator's text or upload their media.
 window.SOURCES = [
   {
+    id: "nexuslabs-bridge-counterbore-holes",
+    title: "Bridge counterbore holes: no supports in your screw holes",
+    creator: "NexusLabs3d",
+    platform: "Instagram reel, in English",
+    credit: "Animation and explanation by NexusLabs3d; the two support tips come from comments on the same post. All rights in the original video belong to the creator; this is our own summary.",
+    url: "",
+    added: "2026-12-30",
+    topic: "Holes and supports",
+    setup: "Bambu Studio or OrcaSlicer",
+    gist: "When a part with counterbored screw holes prints face down, the narrow part of the hole starts in mid-air over the wide recess, so the first layers droop. This setting closes the hole with one thin sacrificial layer that you poke out afterwards, instead of filling the hole with supports.",
+    points: [
+      { name: "The problem", why: "The ring around the narrow hole has nothing under it, because the wide counterbore below is empty. The layer sags and the hole comes out messy." },
+      { name: "The usual fix, and why it hurts", why: "Supports inside the hole hold the ring up, but the slicer won't place them for you, and digging them out of a small hole is slow and fiddly." },
+      { name: "What the setting does", why: "The slicer bridges straight across the hole with one thin sheet, giving the next layers something flat to print on." },
+      { name: "Turn it on", why: "Quality tab, then Bridge counterbore holes: change it from None to Sacrificial layer." },
+      { name: "After printing", why: "Poke through the thin layer with a screwdriver or pick. The screw or nut drops right in." },
+      { name: "Tip from the comments: different support material", why: "Print the support interface in a material that doesn't bond to the part, such as PETG under PLA or PLA under PETG, with the AMS. Commenters report the supports then come right off even at 0 to 0.08 mm top Z distance." }
+    ],
+    caution: "The sacrificial layer has to be cleared by hand on every hole, so check none are missed before assembly. The support-material tip needs a multi-material setup like the AMS and adds filament swaps to the print.",
+    noLink: "We don't have a link to the original reel; search nexuslabs3d on Instagram."
+  },
+  {
     id: "nexuslabs-scarf-seam",
     title: "Scarf seam: make the Z-seam almost disappear",
     creator: "NexusLabs3d",
