@@ -6,6 +6,30 @@ window.WIKI_CONFIG = { formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeC-oi
 
 window.SOURCES = [
   {
+    id: "raydiy-pcb-clips-generator",
+    title: "Screwless PCB clips from a free browser generator",
+    creator: "RAYDIY",
+    platform: "Instagram reel and free web generator (generator page in German)",
+    credit: "PCB clip generator and video by RAYDIY (raydiy.de). All rights in the original video belong to the creator; this is our own summary.",
+    url: "https://www.instagram.com/reel/DfhjcFpI0xh/",
+    added: "2026-12-31",
+    topic: "Enclosures and mounting",
+    setup: "Any FDM printer; creator recommends PETG",
+    gist: "A free web generator by RAYDIY makes a matched pair of clips that hold a bare circuit board by its edges, so you don't need mounting holes or screws. You type in the board's size, download the clips plus a flat gluing template, glue the clips down where the board should sit, and press the board in. There's also an option to add a foot that snaps onto a standard TS35 DIN rail.",
+    points: [
+      { name: "What to measure", why: "Board width (short side), board length, and bare PCB thickness (usually 1.6 mm). Measure edge to edge." },
+      { name: "Clearance below", why: "Set it to at least the height of the tallest part sticking out under the board; the generator won't go below 5 mm." },
+      { name: "Tolerance allowance", why: "Extra room added to width, length and thickness to make up for printer inaccuracy (the creator's example is 0.4 mm). Too tight, raise it; too loose, lower it." },
+      { name: "Support positions", why: "Shift the clips' resting ledges toward the centre if components on the board edge are in the way." },
+      { name: "What you get", why: "A ZIP with the clip, its mirrored twin and a flat template that spaces them correctly for gluing." },
+      { name: "Mounting", why: "The creator glues the clips with gel superglue. The DIN-rail foot has a clamp value you can tune in 0.05 mm steps if it won't snap on or is loose." }
+    ],
+    caution: "Do a quick test print with one clip pair before printing many; the right allowance depends on your printer. The generator page is in German and some of its product links are affiliate links. No licence is stated, so check before reusing or redistributing the generated files.",
+    more: [
+      { label: "RAYDIY PCB clip generator", url: "https://raydiy.de/pcb-clips" }
+    ]
+  },
+  {
     id: "nexuslabs-bridge-counterbore-holes",
     title: "Bridge counterbore holes: no supports in your screw holes",
     creator: "NexusLabs3d",
