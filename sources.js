@@ -6,6 +6,28 @@ window.WIKI_CONFIG = { formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeC-oi
 
 window.SOURCES = [
   {
+    id: "flashforge-cut-and-stretch-resize",
+    title: "Resize a model without stretching its details: cut, scale the middle, reassemble",
+    creator: "Flashforge",
+    platform: "Facebook reel",
+    credit: "Flashforge (official account)",
+    url: "https://www.facebook.com/share/r/1HTwCKyPbv/",
+    added: "2026-12-31",
+    topic: "Slicer settings",
+    setup: "Shown in Flashforge's Orca-based slicer; Bambu Studio and Orca Slicer have the same Cut tool and an Assemble feature",
+    gist: "Scaling a whole model to make it longer or wider also stretches its decorations and makes the walls thicker on one side. Instead, slice the model into pieces with the Cut tool, scale only a plain middle piece, then glue the pieces back together in the slicer. The detailed ends keep their shape and the walls stay the same thickness.",
+    points: [
+      "Plain Scale with Uniform scale off is fine for small changes, but larger stretches distort the model and thicken walls along the stretched axis.",
+      "Pick a stretch of the model with no detail (a flat wall section). Use Cut (planar), position the cut plane there, keep both parts, and Perform cut.",
+      "Make a second cut a little further along, so you have two detailed ends and a plain middle section.",
+      "Select only the middle section, turn off Uniform scale and change its size on the one axis you want longer or shorter.",
+      "Rejoin with the assembly tool in Face and face mode: click the end face of one part, then the matching face of the next, choose Center coincidence and set Parallel distance to 0. Pick the fixed part first so it stays in place. Repeat for the other side.",
+      "Select all three parts and choose Assemble (right-click menu) so they print as one object. Done well, the seams don't show.",
+      "Works for boxes, trays, organisers, vases and other prints with a plain section in the middle."
+    ],
+    caution: "Only cut through plain sections: a cut through a curve or pattern won't line up after scaling. Make sure the faces really touch (distance 0) and check the sliced preview for gaps before printing. Menu names differ a little between slicers and versions.",
+  },
+  {
     id: "raydiy-pcb-clips-generator",
     title: "Screwless PCB clips from a free browser generator",
     creator: "RAYDIY",
